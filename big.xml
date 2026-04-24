@@ -1,0 +1,12 @@
+<script>
+document.querySelector('.btn').onclick = async () => {
+    const crowd = await (await fetch('/api/crowd')).json();
+    const slots = await (await fetch('/api/slots')).json();
+    
+    alert(`Peak crowd tomorrow: ${Math.max(...crowd.map(d => d.predicted)).toFixed(1)} patients\nOptimal slots: ${slots.available.join(', ')}`);
+};
+
+document.querySelector('.btn-secondary').onclick = () => {
+    window.location.href = '/admin';  // Add admin dashboard later
+};
+</script>
